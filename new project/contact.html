@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GK-TECH | Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9670;</span>
+      <span class="logo-text">GK-TECH</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">&#9776;</button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" onclick="toggleMenu()">About Me</a>
+    <a href="projects.html" onclick="toggleMenu()">Projects</a>
+    <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <section class="page-hero">
+    <h1>Contact <span class="accent">Us</span></h1>
+    <p>Have a project or question? I'd love to hear from you.</p>
+  </section>
+
+  <section class="contact-section">
+    <div class="contact-grid">
+
+      <div class="contact-form-col">
+        <h2>Send a Message</h2>
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. John Banda" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+          <p class="form-success" id="successMsg">&#10003; Your message has been sent! I'll get back to you soon.</p>
+        </form>
+      </div>
+
+      <div class="contact-info-col">
+        <h2>Get in Touch</h2>
+        <p>Feel free to reach out through the form or connect with me on any of the platforms below.</p>
+
+        <div class="contact-details">
+          <div class="contact-detail-item">
+            <div class="contact-icon">&#9993;</div>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:graciouskuseliwa2@gmail.com">graciouskuseliwa2@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon">&#128205;</div>
+            <div>
+              <strong>Location</strong>
+              <p>Blantyre, Malawi</p>
+            </div>
+          </div>
+          <div class="contact-detail-item">
+            <div class="contact-icon">&#128241;</div>
+            <div>
+              <strong>Phone</strong>
+              <p>0987182189</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="social-links">
+          <h3>Social Media</h3>
+          <div class="social-buttons">
+            <a href="https://facebook.com" target="_blank" class="social-btn facebook">
+              &#128279; Facebook
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="social-btn linkedin">
+              &#128279; LinkedIn
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 GK-TECH &mdash; All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('successMsg').style.display = 'block';
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>

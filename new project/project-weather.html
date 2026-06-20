@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SkyCast | Weather App</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sky: #0ea5e9;
+      --dark-sky: #075985;
+      --night: #0c1445;
+      --white: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --light: #f0f9ff;
+      --border: #bae6fd;
+      --radius: 16px;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--light); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
+    header { background: var(--dark-sky); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { color: var(--white); font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .logo-icon { font-size: 24px; }
+    .back-link { background: rgba(255,255,255,0.15); color: var(--white); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; transition: background 0.2s; }
+    .back-link:hover { background: rgba(255,255,255,0.25); }
+
+    /* MAIN WEATHER CARD */
+    .weather-hero { background: linear-gradient(160deg, var(--dark-sky) 0%, var(--sky) 60%, #38bdf8 100%); padding: 60px 5% 50px; color: var(--white); text-align: center; }
+    .location { font-size: 14px; font-weight: 600; opacity: 0.8; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+    .city { font-size: clamp(2rem, 6vw, 3.2rem); font-weight: 900; margin-bottom: 6px; }
+    .date-time { font-size: 15px; opacity: 0.75; margin-bottom: 40px; }
+    .main-weather { display: flex; align-items: center; justify-content: center; gap: 20px; margin-bottom: 16px; }
+    .weather-emoji { font-size: 90px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2)); }
+    .temp-block { text-align: left; }
+    .temp { font-size: clamp(4rem, 12vw, 6rem); font-weight: 900; line-height: 1; }
+    .temp sup { font-size: 2rem; font-weight: 500; vertical-align: super; }
+    .weather-desc { font-size: 18px; opacity: 0.85; font-weight: 500; margin-bottom: 32px; }
+    .weather-stats { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat-val { font-size: 22px; font-weight: 800; }
+    .stat-label { font-size: 12px; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+    /* SEARCH */
+    .search-section { background: var(--white); padding: 32px 5%; display: flex; justify-content: center; box-shadow: 0 4px 16px rgba(14,165,233,0.1); }
+    .search-box { display: flex; gap: 12px; width: 100%; max-width: 520px; }
+    .search-input { flex: 1; padding: 12px 18px; border: 2px solid var(--border); border-radius: 10px; font-size: 15px; font-family: inherit; color: var(--text); outline: none; transition: border-color 0.2s; }
+    .search-input:focus { border-color: var(--sky); }
+    .search-btn { background: var(--sky); color: var(--white); border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .search-btn:hover { background: var(--dark-sky); }
+
+    /* FORECAST */
+    .forecast-section { padding: 60px 5%; }
+    .section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 24px; color: var(--dark-sky); }
+    .forecast-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 16px; }
+    .forecast-card { background: var(--white); border-radius: var(--radius); padding: 22px 14px; text-align: center; border: 1px solid var(--border); transition: transform 0.2s, box-shadow 0.2s; }
+    .forecast-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(14,165,233,0.15); }
+    .forecast-card.today { background: var(--sky); color: var(--white); border-color: var(--sky); }
+    .fc-day { font-size: 13px; font-weight: 700; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .forecast-card.today .fc-day { opacity: 0.9; }
+    .fc-icon { font-size: 38px; margin-bottom: 10px; }
+    .fc-temp { font-size: 20px; font-weight: 800; }
+    .fc-temp span { font-size: 14px; font-weight: 400; opacity: 0.7; }
+    .fc-desc { font-size: 12px; opacity: 0.7; margin-top: 6px; }
+
+    /* HOURLY */
+    .hourly-section { padding: 0 5% 60px; }
+    .hourly-scroll { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 8px; }
+    .hourly-scroll::-webkit-scrollbar { height: 4px; }
+    .hourly-scroll::-webkit-scrollbar-track { background: var(--border); border-radius: 4px; }
+    .hourly-scroll::-webkit-scrollbar-thumb { background: var(--sky); border-radius: 4px; }
+    .hour-card { background: var(--white); border-radius: 12px; padding: 16px 18px; text-align: center; min-width: 80px; border: 1px solid var(--border); flex-shrink: 0; }
+    .hour-time { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 8px; }
+    .hour-icon { font-size: 28px; margin-bottom: 6px; }
+    .hour-temp { font-size: 16px; font-weight: 800; color: var(--dark-sky); }
+
+    /* FOOTER */
+    footer { background: var(--dark-sky); color: rgba(255,255,255,0.65); text-align: center; padding: 24px 5%; font-size: 14px; }
+    footer strong { color: #7dd3fc; }
+
+    @media(max-width:600px) {
+      .weather-stats { gap: 24px; }
+      .main-weather { gap: 12px; }
+      .weather-emoji { font-size: 64px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9925;</span>
+      SkyCast
+    </div>
+    <a href="projects.html" class="back-link">&#8592; Back to Portfolio</a>
+  </header>
+
+  <section class="weather-hero">
+    <div class="location">&#128205; Current Location</div>
+    <div class="city">Blantyre, Malawi</div>
+    <div class="date-time" id="datetime">Loading date...</div>
+    <div class="main-weather">
+      <div class="weather-emoji">&#9925;</div>
+      <div class="temp-block">
+        <div class="temp">28<sup>&#176;C</sup></div>
+      </div>
+    </div>
+    <div class="weather-desc">Partly Cloudy &mdash; Feels like 31&#176;C</div>
+    <div class="weather-stats">
+      <div class="stat">
+        <div class="stat-val">72%</div>
+        <div class="stat-label">Humidity</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">14 km/h</div>
+        <div class="stat-label">Wind Speed</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">15%</div>
+        <div class="stat-label">Rain Chance</div>
+      </div>
+      <div class="stat">
+        <div class="stat-val">8 km</div>
+        <div class="stat-label">Visibility</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="search-section">
+    <div class="search-box">
+      <input type="text" class="search-input" placeholder="Search for a city... e.g. Blantyre" />
+      <button class="search-btn">&#128269; Search</button>
+    </div>
+  </section>
+
+  <section class="forecast-section">
+    <div class="section-title">7-Day Forecast</div>
+    <div class="forecast-grid">
+      <div class="forecast-card today">
+        <div class="fc-day">Today</div>
+        <div class="fc-icon">&#9925;</div>
+        <div class="fc-temp">28&#176; <span>/ 21&#176;</span></div>
+        <div class="fc-desc">Partly Cloudy</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Mon</div>
+        <div class="fc-icon">&#9728;</div>
+        <div class="fc-temp">31&#176; <span>/ 23&#176;</span></div>
+        <div class="fc-desc">Sunny</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Tue</div>
+        <div class="fc-icon">&#127783;</div>
+        <div class="fc-temp">25&#176; <span>/ 19&#176;</span></div>
+        <div class="fc-desc">Overcast</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Wed</div>
+        <div class="fc-icon">&#127914;</div>
+        <div class="fc-temp">22&#176; <span>/ 17&#176;</span></div>
+        <div class="fc-desc">Light Rain</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Thu</div>
+        <div class="fc-icon">&#127782;</div>
+        <div class="fc-temp">20&#176; <span>/ 16&#176;</span></div>
+        <div class="fc-desc">Thunderstorm</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Fri</div>
+        <div class="fc-icon">&#9925;</div>
+        <div class="fc-temp">27&#176; <span>/ 20&#176;</span></div>
+        <div class="fc-desc">Partly Cloudy</div>
+      </div>
+      <div class="forecast-card">
+        <div class="fc-day">Sat</div>
+        <div class="fc-icon">&#9728;</div>
+        <div class="fc-temp">30&#176; <span>/ 22&#176;</span></div>
+        <div class="fc-desc">Sunny</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hourly-section">
+    <div class="section-title">Hourly Forecast</div>
+    <div class="hourly-scroll">
+      <div class="hour-card"><div class="hour-time">6 AM</div><div class="hour-icon">&#127773;</div><div class="hour-temp">21&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">8 AM</div><div class="hour-icon">&#9925;</div><div class="hour-temp">23&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">10 AM</div><div class="hour-icon">&#9728;</div><div class="hour-temp">26&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">12 PM</div><div class="hour-icon">&#9728;</div><div class="hour-temp">28&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">2 PM</div><div class="hour-icon">&#9925;</div><div class="hour-temp">30&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">4 PM</div><div class="hour-icon">&#9925;</div><div class="hour-temp">29&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">6 PM</div><div class="hour-icon">&#127783;</div><div class="hour-temp">26&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">8 PM</div><div class="hour-icon">&#127783;</div><div class="hour-temp">24&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">10 PM</div><div class="hour-icon">&#127770;</div><div class="hour-temp">22&#176;</div></div>
+      <div class="hour-card"><div class="hour-time">12 AM</div><div class="hour-icon">&#127770;</div><div class="hour-temp">21&#176;</div></div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>SkyCast</strong> &mdash; Malawi Weather App &mdash; Designed by GK-TECH</p>
+    <p style="margin-top:8px">graciouskuseliwa2@gmail.com &bull; 0987182189</p>
+  </footer>
+
+  <script>
+    const dt = document.getElementById('datetime');
+    const now = new Date();
+    dt.textContent = now.toLocaleDateString('en-GB', { weekday:'long', year:'numeric', month:'long', day:'numeric' }) + '  ' + now.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  </script>
+
+</body>
+</html>

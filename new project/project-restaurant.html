@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Taste of Malawi | Restaurant</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --brown: #3e1f00;
+      --orange: #e8640a;
+      --cream: #fff8f0;
+      --text: #2a1500;
+      --muted: #7a5c40;
+      --white: #ffffff;
+      --radius: 12px;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--cream); line-height: 1.7; }
+    a { text-decoration: none; color: inherit; }
+
+    /* NAV */
+    header { background: var(--brown); padding: 0 6%; display: flex; align-items: center; justify-content: space-between; height: 68px; position: sticky; top: 0; z-index: 100; }
+    .logo { color: var(--white); font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+    .logo span { color: var(--orange); }
+    nav a { color: rgba(255,255,255,0.8); margin-left: 24px; font-size: 15px; font-weight: 500; transition: color 0.2s; }
+    nav a:hover { color: var(--orange); }
+    .back-link { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.12); color: var(--white); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 600; transition: background 0.2s; }
+    .back-link:hover { background: rgba(255,255,255,0.22); }
+
+    /* HERO */
+    .hero { background: linear-gradient(135deg, var(--brown) 0%, #7a3500 100%); color: var(--white); padding: 90px 6% 80px; display: flex; align-items: center; gap: 60px; }
+    .hero-text { max-width: 540px; }
+    .hero-badge { background: var(--orange); color: var(--white); font-size: 12px; font-weight: 700; padding: 5px 14px; border-radius: 20px; letter-spacing: 1px; display: inline-block; margin-bottom: 18px; }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 900; line-height: 1.1; margin-bottom: 18px; }
+    .hero h1 em { color: var(--orange); font-style: normal; }
+    .hero p { font-size: 17px; color: rgba(255,255,255,0.8); margin-bottom: 32px; }
+    .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn { padding: 13px 28px; border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; display: inline-block; }
+    .btn-orange { background: var(--orange); color: var(--white); }
+    .btn-orange:hover { background: #c95500; }
+    .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+    .hero-img { flex-shrink: 0; width: 280px; height: 280px; border-radius: 50%; background: var(--orange); display: flex; align-items: center; justify-content: center; font-size: 100px; border: 6px solid rgba(255,255,255,0.15); }
+
+    /* SECTION COMMONS */
+    section { padding: 72px 6%; }
+    .section-label { font-size: 12px; font-weight: 700; letter-spacing: 2px; color: var(--orange); text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-size: clamp(1.7rem, 3.5vw, 2.3rem); font-weight: 800; margin-bottom: 12px; }
+    .section-sub { color: var(--muted); font-size: 16px; margin-bottom: 48px; }
+
+    /* MENU */
+    .menu-section { background: var(--white); }
+    .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+    .menu-card { background: var(--cream); border-radius: var(--radius); overflow: hidden; border: 1px solid #f0ddc8; transition: transform 0.2s, box-shadow 0.2s; }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(62,31,0,0.1); }
+    .menu-thumb { height: 160px; display: flex; align-items: center; justify-content: center; font-size: 64px; }
+    .menu-thumb.t1 { background: linear-gradient(135deg,#ff9a5c,#e8640a); }
+    .menu-thumb.t2 { background: linear-gradient(135deg,#4caf7d,#2e7d4f); }
+    .menu-thumb.t3 { background: linear-gradient(135deg,#f7b731,#e8640a); }
+    .menu-thumb.t4 { background: linear-gradient(135deg,#e94560,#9b1c35); }
+    .menu-body { padding: 18px 20px 22px; }
+    .menu-body h3 { font-size: 17px; font-weight: 700; margin-bottom: 6px; }
+    .menu-body p { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .menu-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 18px; font-weight: 800; color: var(--orange); }
+    .order-btn { background: var(--orange); color: var(--white); border: none; padding: 7px 18px; border-radius: 20px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .order-btn:hover { background: #c95500; }
+
+    /* WHY US */
+    .why-section { background: var(--cream); text-align: center; }
+    .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 28px; margin-top: 0; }
+    .why-card { background: var(--white); border-radius: var(--radius); padding: 36px 20px; border: 1px solid #f0ddc8; }
+    .why-icon { font-size: 42px; margin-bottom: 16px; }
+    .why-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .why-card p { font-size: 14px; color: var(--muted); }
+
+    /* FOOTER */
+    footer { background: var(--brown); color: rgba(255,255,255,0.7); text-align: center; padding: 28px 6%; font-size: 14px; }
+    footer strong { color: var(--orange); }
+
+    @media(max-width:768px) {
+      .hero { flex-direction: column-reverse; text-align: center; padding: 60px 5%; gap: 32px; }
+      .hero-btns { justify-content: center; }
+      .hero-img { width: 180px; height: 180px; font-size: 64px; }
+      nav { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Taste of <span>Malawi</span></div>
+    <nav>
+      <a href="#menu">Menu</a>
+      <a href="#why">Why Us</a>
+      <a href="projects.html" class="back-link">&#8592; Back to Portfolio</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">&#127859; Now Open in Blantyre</div>
+      <h1>Authentic <em>Malawian</em> Cuisine</h1>
+      <p>Fresh, locally sourced ingredients. Traditional recipes passed down through generations. Come taste the real flavour of Malawi.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn btn-orange">View Our Menu</a>
+        <a href="#why" class="btn btn-outline">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-img">&#127859;</div>
+  </section>
+
+  <section class="menu-section" id="menu">
+    <div class="section-label">Our Menu</div>
+    <div class="section-title">Popular Dishes</div>
+    <p class="section-sub">Freshly prepared every day using traditional recipes.</p>
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-thumb t1">&#127859;</div>
+        <div class="menu-body">
+          <h3>Nsima &amp; Ndiwo</h3>
+          <p>Classic Malawian staple — thick maize porridge served with a rich vegetable relish and grilled fish.</p>
+          <div class="menu-footer">
+            <span class="price">MK 3,500</span>
+            <button class="order-btn">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-thumb t2">&#127807;</div>
+        <div class="menu-body">
+          <h3>Chambo Fillet</h3>
+          <p>Grilled Lake Malawi chambo fish served with steamed vegetables and lemon butter sauce.</p>
+          <div class="menu-footer">
+            <span class="price">MK 6,000</span>
+            <button class="order-btn">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-thumb t3">&#127858;</div>
+        <div class="menu-body">
+          <h3>Mandazi Platter</h3>
+          <p>Sweet deep-fried dough bites, perfect as a snack or dessert. Served with honey dip.</p>
+          <div class="menu-footer">
+            <span class="price">MK 2,000</span>
+            <button class="order-btn">Order Now</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card">
+        <div class="menu-thumb t4">&#127830;</div>
+        <div class="menu-body">
+          <h3>Beef Stew &amp; Rice</h3>
+          <p>Slow-cooked tender beef in a rich tomato and onion gravy, served over fluffy white rice.</p>
+          <div class="menu-footer">
+            <span class="price">MK 5,000</span>
+            <button class="order-btn">Order Now</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="why-section" id="why">
+    <div class="section-label">Why Choose Us</div>
+    <div class="section-title">The Taste of Malawi Difference</div>
+    <p class="section-sub">We pride ourselves on quality, culture, and community.</p>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#127807;</div>
+        <h3>Fresh &amp; Local</h3>
+        <p>All ingredients sourced from local Malawian farmers and Lake Malawi fishermen every morning.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128205;</div>
+        <h3>Central Location</h3>
+        <p>Conveniently located in the heart of Blantyre, easy to find and with ample parking.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#9733;</div>
+        <h3>Top Rated</h3>
+        <p>Rated 4.8/5 by over 500 happy customers. We consistently deliver excellent food and service.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128176;</div>
+        <h3>Affordable Prices</h3>
+        <p>Quality Malawian cuisine at prices that work for families, students, and professionals alike.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Taste of Malawi</strong> &mdash; Blantyre, Malawi &mdash; Open Mon–Sun 8am to 9pm</p>
+    <p style="margin-top:8px">Designed by GK-TECH &bull; graciouskuseliwa2@gmail.com</p>
+  </footer>
+
+</body>
+</html>

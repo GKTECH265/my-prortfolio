@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GK-TECH | Projects</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9670;</span>
+      <span class="logo-text">GK-TECH</span>
+    </div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="projects.html" class="active">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">&#9776;</button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" onclick="toggleMenu()">About Me</a>
+    <a href="projects.html" onclick="toggleMenu()">Projects</a>
+    <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <section class="page-hero">
+    <h1>My <span class="accent">Projects</span></h1>
+    <p>Real web pages I designed and built — click any project to open it live.</p>
+  </section>
+
+  <section class="projects-section">
+    <div class="projects-grid">
+
+      <!-- REAL PROJECT 1: RESTAURANT -->
+      <div class="project-card featured-project">
+        <div class="project-thumbnail bg1">
+          <span class="proj-live-badge">&#9679; Live Page</span>
+          <span class="proj-label">Restaurant Website</span>
+        </div>
+        <div class="project-info">
+          <h3>Taste of Malawi &#127859;</h3>
+          <p>A full restaurant website with a hero section, food menu with prices in MWK, an "Our Story" section, and a styled footer. Built using HTML5 and CSS3 with Flexbox and Grid layouts.</p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Flexbox</span>
+            <span class="tag">Grid</span>
+          </div>
+          <a href="project-restaurant.html" class="project-view-btn">&#128065; View Live Page</a>
+        </div>
+      </div>
+
+      <!-- REAL PROJECT 2: ONLINE STORE -->
+      <div class="project-card featured-project">
+        <div class="project-thumbnail bg2">
+          <span class="proj-live-badge">&#9679; Live Page</span>
+          <span class="proj-label">E-Commerce Store</span>
+        </div>
+        <div class="project-info">
+          <h3>TechHub Online Store &#128187;</h3>
+          <p>A tech product store with a hero banner, category filter pills, a 6-product grid with prices and "Add to Cart" buttons. Designed to look like a real shopping website.</p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS Grid</span>
+            <span class="tag">UI Design</span>
+            <span class="tag">Responsive</span>
+          </div>
+          <a href="project-store.html" class="project-view-btn">&#128065; View Live Page</a>
+        </div>
+      </div>
+
+      <!-- REAL PROJECT 3: WEATHER APP -->
+      <div class="project-card featured-project">
+        <div class="project-thumbnail bg-sky">
+          <span class="proj-live-badge">&#9679; Live Page</span>
+          <span class="proj-label">Weather App</span>
+        </div>
+        <div class="project-info">
+          <h3>SkyCast Weather App &#9925;</h3>
+          <p>A weather application UI showing current Blantyre temperature, a 7-day forecast grid, hourly scrollable forecast, and a city search bar. Live date and time using JavaScript.</p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Responsive</span>
+          </div>
+          <a href="project-weather.html" class="project-view-btn">&#128065; View Live Page</a>
+        </div>
+      </div>
+
+      <!-- SCHOOL PROJECT 4 -->
+      <div class="project-card">
+        <div class="project-thumbnail bg4">
+          <span class="proj-label">School Project</span>
+        </div>
+        <div class="project-info">
+          <h3>Photo Gallery Grid</h3>
+          <p>A responsive photo gallery using CSS Grid with hover zoom effects and a lightbox-style image preview layout. Completed as a school assignment.</p>
+          <div class="project-tags">
+            <span class="tag">CSS Grid</span>
+            <span class="tag">HTML5</span>
+            <span class="tag">Hover Effects</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOOL PROJECT 5 -->
+      <div class="project-card">
+        <div class="project-thumbnail bg5">
+          <span class="proj-label">School Project</span>
+        </div>
+        <div class="project-info">
+          <h3>Registration Form</h3>
+          <p>A fully styled and validated HTML registration form covering all input types, labels, fieldsets, and responsive CSS form design.</p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">Forms</span>
+            <span class="tag">CSS3</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SCHOOL PROJECT 6 -->
+      <div class="project-card">
+        <div class="project-thumbnail bg6">
+          <span class="proj-label">School Project</span>
+        </div>
+        <div class="project-info">
+          <h3>Business Card Design</h3>
+          <p>A digital business card mockup built with HTML and CSS, exploring typography, colour palettes, shadows, and professional branding layout.</p>
+          <div class="project-tags">
+            <span class="tag">HTML5</span>
+            <span class="tag">CSS3</span>
+            <span class="tag">Typography</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 GK-TECH &mdash; All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>

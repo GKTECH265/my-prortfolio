@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechHub | Online Store</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --blue: #1a56db;
+      --dark: #0f172a;
+      --light: #f0f4ff;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+    body { font-family: 'Segoe UI', Arial, sans-serif; color: var(--text); background: var(--white); line-height: 1.7; }
+    a { text-decoration: none; color: inherit; }
+
+    /* HEADER */
+    header { background: var(--dark); padding: 0 5%; display: flex; align-items: center; justify-content: space-between; height: 66px; position: sticky; top: 0; z-index: 100; }
+    .logo { color: var(--white); font-size: 21px; font-weight: 800; }
+    .logo span { color: #60a5fa; }
+    .header-right { display: flex; align-items: center; gap: 20px; }
+    nav a { color: rgba(255,255,255,0.75); font-size: 14px; font-weight: 500; margin-left: 18px; transition: color 0.2s; }
+    nav a:hover { color: #60a5fa; }
+    .cart-btn { background: var(--blue); color: var(--white); border: none; padding: 8px 18px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .back-link { background: rgba(255,255,255,0.1); color: var(--white); padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+
+    /* HERO BANNER */
+    .hero { background: linear-gradient(135deg, var(--dark) 0%, #1e3a8a 100%); color: var(--white); padding: 80px 5%; display: flex; align-items: center; gap: 60px; }
+    .hero-text { max-width: 500px; }
+    .hero-badge { background: #3b82f6; color: var(--white); font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 20px; display: inline-block; margin-bottom: 16px; letter-spacing: 0.5px; }
+    .hero h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; line-height: 1.15; margin-bottom: 16px; }
+    .hero h1 em { color: #60a5fa; font-style: normal; }
+    .hero p { font-size: 16px; color: rgba(255,255,255,0.75); margin-bottom: 28px; }
+    .hero-btns { display: flex; gap: 14px; }
+    .btn { padding: 12px 26px; border-radius: 8px; font-size: 14px; font-weight: 700; cursor: pointer; border: none; transition: all 0.2s; display: inline-block; }
+    .btn-blue { background: var(--blue); color: var(--white); }
+    .btn-blue:hover { background: #1d4ed8; }
+    .btn-ghost { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { border-color: var(--white); }
+    .hero-visual { flex-shrink: 0; width: 260px; height: 260px; background: rgba(96,165,250,0.15); border-radius: 24px; display: flex; align-items: center; justify-content: center; font-size: 96px; border: 2px solid rgba(96,165,250,0.3); }
+
+    /* CATEGORIES */
+    .cat-section { padding: 60px 5%; background: var(--light); }
+    .cat-section h2 { font-size: 1.8rem; font-weight: 800; margin-bottom: 28px; }
+    .cat-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+    .cat-pill { background: var(--white); border: 2px solid var(--border); border-radius: 30px; padding: 10px 22px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 8px; }
+    .cat-pill:hover, .cat-pill.active { background: var(--blue); color: var(--white); border-color: var(--blue); }
+
+    /* PRODUCTS */
+    .products-section { padding: 70px 5%; }
+    .products-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; }
+    .products-header h2 { font-size: 1.8rem; font-weight: 800; }
+    .sort-select { border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 14px; font-family: inherit; color: var(--text); cursor: pointer; }
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+    .product-card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; }
+    .product-card:hover { transform: translateY(-4px); box-shadow: 0 10px 30px rgba(0,0,0,0.09); }
+    .product-img { height: 170px; display: flex; align-items: center; justify-content: center; font-size: 72px; }
+    .pi1 { background: linear-gradient(135deg,#e0eaff,#c7d7fb); }
+    .pi2 { background: linear-gradient(135deg,#fef3c7,#fde68a); }
+    .pi3 { background: linear-gradient(135deg,#d1fae5,#a7f3d0); }
+    .pi4 { background: linear-gradient(135deg,#fce7f3,#fbcfe8); }
+    .pi5 { background: linear-gradient(135deg,#e0eaff,#bfdbfe); }
+    .pi6 { background: linear-gradient(135deg,#fff7ed,#fed7aa); }
+    .product-body { padding: 16px 18px 20px; }
+    .product-category { font-size: 11px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+    .product-body h3 { font-size: 16px; font-weight: 700; margin-bottom: 6px; }
+    .product-body p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .product-footer { display: flex; align-items: center; justify-content: space-between; }
+    .price { font-size: 18px; font-weight: 800; color: var(--dark); }
+    .add-btn { background: var(--blue); color: var(--white); border: none; padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.2s; }
+    .add-btn:hover { background: #1d4ed8; }
+    .badge { background: #fef3c7; color: #92400e; font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 10px; margin-left: 8px; }
+
+    /* FOOTER */
+    footer { background: var(--dark); color: rgba(255,255,255,0.6); padding: 30px 5%; text-align: center; font-size: 14px; }
+    footer strong { color: #60a5fa; }
+
+    @media(max-width:768px) {
+      .hero { flex-direction: column-reverse; text-align: center; padding: 56px 5%; gap: 28px; }
+      .hero-btns { justify-content: center; }
+      .hero-visual { width: 160px; height: 160px; font-size: 60px; }
+      nav { display: none; }
+      .products-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Tech<span>Hub</span></div>
+    <div class="header-right">
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#categories">Categories</a>
+        <a href="projects.html" class="back-link">&#8592; Portfolio</a>
+      </nav>
+      <button class="cart-btn">&#128722; Cart (0)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="hero-badge">&#9889; New Arrivals This Week</div>
+      <h1>Latest <em>Tech</em> at Your Fingertips</h1>
+      <p>Shop the best laptops, phones, accessories and gadgets — delivered fast anywhere in Malawi.</p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-blue">Shop Now</a>
+        <a href="#categories" class="btn btn-ghost">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hero-visual">&#128187;</div>
+  </section>
+
+  <section class="cat-section" id="categories">
+    <h2>Browse by Category</h2>
+    <div class="cat-grid">
+      <div class="cat-pill active">&#128187; All Products</div>
+      <div class="cat-pill">&#128241; Phones</div>
+      <div class="cat-pill">&#128187; Laptops</div>
+      <div class="cat-pill">&#127911; Accessories</div>
+      <div class="cat-pill">&#128250; Cameras</div>
+      <div class="cat-pill">&#129399; Tablets</div>
+    </div>
+  </section>
+
+  <section class="products-section" id="products">
+    <div class="products-header">
+      <h2>Featured Products</h2>
+      <select class="sort-select">
+        <option>Sort by: Featured</option>
+        <option>Price: Low to High</option>
+        <option>Price: High to Low</option>
+        <option>Newest First</option>
+      </select>
+    </div>
+    <div class="products-grid">
+
+      <div class="product-card">
+        <div class="product-img pi1">&#128187;</div>
+        <div class="product-body">
+          <div class="product-category">Laptops</div>
+          <h3>ProBook 15" Laptop <span class="badge">Hot</span></h3>
+          <p>Intel Core i5, 8GB RAM, 512GB SSD. Perfect for students and professionals.</p>
+          <div class="product-footer">
+            <span class="price">MK 350,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img pi2">&#128241;</div>
+        <div class="product-body">
+          <div class="product-category">Phones</div>
+          <h3>SmartX Pro Max</h3>
+          <p>6.7" AMOLED display, 128GB storage, 50MP triple camera. Long-lasting 5000mAh battery.</p>
+          <div class="product-footer">
+            <span class="price">MK 280,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img pi3">&#127911;</div>
+        <div class="product-body">
+          <div class="product-category">Accessories</div>
+          <h3>Wireless Earbuds Pro <span class="badge">New</span></h3>
+          <p>Active noise cancellation, 30hr battery life, crystal clear sound quality.</p>
+          <div class="product-footer">
+            <span class="price">MK 45,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img pi4">&#129399;</div>
+        <div class="product-body">
+          <div class="product-category">Tablets</div>
+          <h3>TabView 10" Tablet</h3>
+          <p>10.1" HD display, 64GB storage, ideal for learning, streaming and productivity.</p>
+          <div class="product-footer">
+            <span class="price">MK 120,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img pi5">&#128250;</div>
+        <div class="product-body">
+          <div class="product-category">Cameras</div>
+          <h3>SnapShot Digital Camera</h3>
+          <p>24MP sensor, 4K video recording, built-in WiFi for instant sharing.</p>
+          <div class="product-footer">
+            <span class="price">MK 195,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <div class="product-img pi6">&#128272;</div>
+        <div class="product-body">
+          <div class="product-category">Accessories</div>
+          <h3>USB-C Hub 7-in-1 <span class="badge">Sale</span></h3>
+          <p>HDMI, USB 3.0 x3, SD card, USB-C PD charging. Compact and portable.</p>
+          <div class="product-footer">
+            <span class="price">MK 22,000</span>
+            <button class="add-btn">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>TechHub Malawi</strong> &mdash; Your Number One Tech Store &mdash; Blantyre, Malawi</p>
+    <p style="margin-top:8px">Designed by GK-TECH &bull; graciouskuseliwa2@gmail.com</p>
+  </footer>
+
+</body>
+</html>

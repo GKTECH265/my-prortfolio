@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GK-TECH | Home</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <span class="logo-icon">&#9670;</span>
+      <span class="logo-text">GK-TECH</span>
+    </div>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About Me</a>
+      <a href="projects.html">Projects</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle menu">&#9776;</button>
+  </header>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="index.html" onclick="toggleMenu()">Home</a>
+    <a href="about.html" onclick="toggleMenu()">About Me</a>
+    <a href="projects.html" onclick="toggleMenu()">Projects</a>
+    <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow">Welcome to my Portfolio</p>
+      <h1>Hi, I'm <span class="accent">GK-TECH</span></h1>
+      <p class="hero-sub">A passionate web developer and designer based in Malawi, building clean digital experiences from the ground up.</p>
+      <div class="hero-cta">
+        <a href="projects.html" class="btn btn-primary">View My Work</a>
+        <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="profile-placeholder">
+        <span>GK</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="skills-section">
+    <h2>Key Skills</h2>
+    <p class="section-sub">Technologies and tools I work with</p>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <div class="skill-icon html">&#60;/&#62;</div>
+        <h3>HTML5</h3>
+        <p>Semantic, accessible markup for structured web pages.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon css">#</div>
+        <h3>CSS3</h3>
+        <p>Flexbox, Grid, responsive design and modern styling.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon js">JS</div>
+        <h3>JavaScript</h3>
+        <p>Interactive features and dynamic page behaviour.</p>
+      </div>
+      <div class="skill-card">
+        <div class="skill-icon design">&#9670;</div>
+        <h3>UI Design</h3>
+        <p>Layouts, colour theory, and user-friendly interfaces.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 GK-TECH &mdash; All Rights Reserved</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+  </script>
+</body>
+</html>
